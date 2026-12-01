@@ -1,0 +1,64 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Product Details - Baloch Shop{% endblock %}
+
+{% block content %}
+
+<style>
+    .details {
+        background: white;
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px #ccc;
+    }
+
+    .details h2 {
+        color: #173b32;
+    }
+
+    .price {
+        color: green;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .back {
+        display: inline-block;
+        background: #173b32;
+        color: white;
+        padding: 12px 20px;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+</style>
+
+<div class="details">
+
+    <h2>{{ product.name }}</h2>
+
+    <p>
+        <strong>Category:</strong>
+        {{ product.category.name }}
+    </p>
+
+    <p class="price">
+        Price: Rs. {{ product.price }}
+    </p>
+
+    <p><strong>Description:</strong></p>
+
+    <p>{{ product.description }}</p>
+
+    <p>
+        <strong>Stock:</strong>
+        {{ product.stock }}
+    </p>
+
+    <a href="/" class="back">Back to Shop</a>
+
+</div>
+
+{% endblock %}

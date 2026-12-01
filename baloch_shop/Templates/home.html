@@ -1,0 +1,51 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home - Baloch Shop{% endblock %}
+
+{% block content %}
+
+<!-- Categories Section -->
+<h2 id="categories">Our Categories</h2>
+
+<div class="products">
+
+    {% for category in categories %}
+    <div class="product">
+        <h3>{{ category.name }}</h3>
+        <p>{{ category.description }}</p>
+    </div>
+    {% empty %}
+    <p>No categories available.</p>
+    {% endfor %}
+
+</div>
+
+<!-- Products Section -->
+<h2 id="products">Our Products</h2>
+
+<div class="products">
+
+    {% for product in products %}
+    <div class="product">
+
+        <h3>{{ product.name }}</h3>
+
+        <p>Price: Rs. {{ product.price }}</p>
+
+        <p>{{ product.description }}</p>
+
+        <p>Stock: {{ product.stock }}</p>
+
+        <a href="{% url 'product_details' product.id %}" class="details-btn">
+            View Details
+        </a>
+
+    </div>
+    {% empty %}
+    <p>No products available.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}
